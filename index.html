@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Yún xiǎoshuō</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-book-open"></i>
+                <span>云<span>小说</span></span>
+                <span class="brand-subtitle">by tndrzcky</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-link active"><i class="fas fa-home"></i> Home</a>
+                <a href="history.html" class="nav-link"><i class="fas fa-clock-rotate-left"></i> History</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn-provider btn-cloud" id="cloudBtn">
+                    <i class="fas fa-cloud"></i> <span id="cloudBtnLabel">Connect to cloud</span>
+                </button>
+                <button class="btn-action btn-primary" id="driveRefreshBtn">
+                    <i class="fas fa-sync-alt"></i> Sync All
+                </button>
+                <button class="btn-action btn-danger" id="clearCacheBtn">
+                    <i class="fas fa-trash"></i> Clear Cache
+                </button>
+                <small class="drive-path" id="drivePathDisplay">📁 Multi-Cloud Storage</small>
+                <small class="drive-path" id="offlineStats"></small>
+            </div>
+        </aside>
+
+        <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+        <main class="main-content">
+            <header class="main-header">
+                <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+                <div class="header-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search novels…">
+                </div>
+                <div class="header-actions">
+                    <span class="greeting"><span style="color:var(--accent);">云</span>小说</span>
+                </div>
+            </header>
+
+            <!-- Stats -->
+            <div class="stats-bar">
+                <div class="stat"><span class="stat-number" id="statNovels">0</span><span class="stat-label">Novels</span></div>
+                <div class="stat"><span class="stat-number" id="statVolumes">0</span><span class="stat-label">Volumes</span></div>
+                <div class="stat"><span class="stat-number" id="statReading">0</span><span class="stat-label">Reading</span></div>
+            </div>
+
+            <!-- Currently Reading -->
+            <section class="section" id="currentlyReadingSection" style="display:none;">
+                <div class="section-header">
+                    <h2><i class="fas fa-book-open-reader"></i> Currently Reading</h2>
+                    <span class="badge" id="readingBadge">Latest 7</span>
+                </div>
+                <div id="currentlyReadingContainer" class="currently-reading-horizontal"></div>
+            </section>
+
+            <!-- All Novels -->
+            <section class="section">
+                <div class="section-header">
+                    <h2><i class="fas fa-list"></i> All Novels</h2>
+                </div>
+
+                <div class="controls-row">
+                    <div class="sort-wrapper">
+                        <label>Sort:</label>
+                        <select id="sortSelect">
+                            <option value="az">A → Z</option>
+                            <option value="za">Z → A</option>
+                            <option value="newest">Newest</option>
+                            <option value="oldest">Oldest</option>
+                        </select>
+                    </div>
+                    <button class="btn-refresh" id="forceReimportBtn" style="padding:6px 16px; font-size:0.75rem;">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+
+                <div id="novelGridContainer" class="novel-grid">
+                    <div class="empty-state">No novels found. Connect a cloud provider to automatically import your library.</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <div class="modal-overlay" id="readerModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="readerTitle">Reading</h2>
+                <button class="modal-close" id="readerClose">&times;</button>
+            </div>
+            <div class="modal-body" id="readerBody">
+                <div class="loading" id="readerLoading">
+                    <div class="progress-container">
+                        <div class="progress-bar" id="readerProgressBar" style="width:0%;"></div>
+                    </div>
+                    <span id="readerProgressText">Loading file…</span>
+                </div>
+                <div id="readerContent" style="display:none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://apis.google.com/js/api.js" async defer></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js" defer></script>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
